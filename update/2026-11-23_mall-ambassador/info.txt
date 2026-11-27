@@ -1,0 +1,7 @@
+# Dibuat/diubah lewat Panel Admin website. Boleh juga diedit manual di GitHub.
+judul: Pameran Otomotif Ambassador
+kategori: otomotif
+mal: Mall Ambassador
+kota: Jakarta Selatan
+periode: 23 November 2026 sd 29 November 2026
+
