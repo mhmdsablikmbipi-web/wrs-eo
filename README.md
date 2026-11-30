@@ -108,10 +108,12 @@ Isi `info.txt`:
 - Setelah `python build.py`, pesan `PERHATIAN:` di layar menjelaskan folder yang dilewati dan alasannya.
 - Panduan untuk staf (bahasa awam) ada di `update/PANDUAN-STAF.txt`.
 - Opsional di `konten.py`: `UPDATE_PER_HALAMAN = 6` (jumlah event per tampilan) dan `UPDATE_FOTO_TAMPIL = 6` (foto yang langsung tampil per event).
-- **Banyak event (tampilan ringkas otomatis):** bila jumlah event lebih dari `UPDATE_RINGKAS_MULAI` (bawaan 8), daftar berubah menjadi satu baris per event
-  (foto kecil, judul, tanggal, mal, status). Baris diklik untuk membuka deskripsi dan foto. Pengunjung juga mendapat kolom cari (judul, mal, kota)
-  dan saringan status (Sedang berlangsung, Akan datang, Selesai) di samping saringan jenis event. Tidak ada batas jumlah event di kode.
-  Pengaturan opsional di `konten.py`: `UPDATE_RINGKAS_MULAI = 8`, `UPDATE_PER_HALAMAN_RINGKAS = 15` (baris per tampilan), `UPDATE_TERBUKA = 0` (jumlah baris terbaru yang langsung terbuka).
+- **Daftar update event yang ringkas:** bila event lebih dari `UPDATE_RINGKAS_MULAI` (bawaan 3), daftar tampil sebagai satu baris per event
+  (foto kecil, judul, tanggal, mal, status). Hanya event terbaru yang langsung terbuka; baris lain diklik untuk membuka deskripsi dan foto.
+  Baris tampil 5 dulu, lalu tombol "Tampilkan event sebelumnya" memuat 5 berikutnya, jadi halaman tidak panjang berapa pun jumlah event.
+  Saringan jenis event muncul saat event lebih dari 6, dan kolom cari + saringan status muncul saat event lebih dari 10. Tidak ada batas jumlah event di kode.
+  Pengaturan opsional di `konten.py`: `UPDATE_RINGKAS_MULAI = 3`, `UPDATE_PER_HALAMAN_RINGKAS = 5`, `UPDATE_TERBUKA = 1` (0 = semua baris tertutup),
+  `UPDATE_FOTO_TAMPIL_RINGKAS = 3` (foto yang langsung tampil di baris terbuka), `UPDATE_FILTER_MULAI = 6`, `UPDATE_CARI_MULAI = 10`.
 
 ### Staf mengunggah lewat GitHub, website memperbarui diri
 File `.github/workflows/build.yml` menjalankan `python build.py` otomatis setiap ada perubahan di repository

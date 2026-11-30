@@ -1029,7 +1029,7 @@ def kartu_update(u: dict, hari: date, ringkas: bool = False, terbuka: bool = Fal
     judul = u["judul"][LANG]
     lokasi = " · ".join(x for x in (u["mal"], u["kota"]) if x)
     st = status_update(u, hari)
-    batas = int(getattr(KID, "UPDATE_FOTO_TAMPIL", 6))
+    batas = int(getattr(KID, "UPDATE_FOTO_TAMPIL_RINGKAS", 3)) if ringkas else int(getattr(KID, "UPDATE_FOTO_TAMPIL", 6))
     foto_html = "".join(
         f'<img class="upd-img{" extra" if i >= batas else ""}" src="{aset(t)}" data-besar="{aset(b_)}" '
         f'data-grup="{u["id"]}" alt="{escape(judul + (" - " + u["mal"] if u["mal"] else ""))}" loading="lazy">'
@@ -1087,22 +1087,28 @@ def bagian_update() -> str:
             + "".join(f'<button class="chip" type="button" data-kat="{k}" aria-pressed="false">{escape(lb)}</button>'
                       for k, lb in urut)
         ) + "</div>"
-    ringkas = len(UPDATE) > int(getattr(KID, "UPDATE_RINGKAS_MULAI", 8))
-    terbuka_n = int(getattr(KID, "UPDATE_TERBUKA", 0))
+    n_upd = len(UPDATE)
+    ringkas = n_upd > int(getattr(KID, "UPDATE_RINGKAS_MULAI", 3))
+    terbuka_n = int(getattr(KID, "UPDATE_TERBUKA", 1))
     if ringkas:
-        batch = int(getattr(KID, "UPDATE_PER_HALAMAN_RINGKAS", 15))
+        batch = int(getattr(KID, "UPDATE_PER_HALAMAN_RINGKAS", 5))
         kartu = "".join(kartu_update(u, hari, True, i < terbuka_n) for i, u in enumerate(UPDATE))
-        status_chip = (
-            '<div class="chips chips-st" role="group" aria-label="' + escape(T["filter_status"]) + '">'
-            f'<button class="chip on" type="button" data-st="semua" aria-pressed="true">{escape(T["semua"])}</button>'
-            + "".join(f'<button class="chip" type="button" data-st="{k}" aria-pressed="false">{escape(T["st_" + k])}</button>'
-                      for k in ("jalan", "akan", "selesai"))
-            + "</div>")
-        alat = (
-            f'<div class="upd-tools"><input class="upd-cari" type="search" placeholder="{escape(T["cari"])}" '
-            f'aria-label="{escape(T["cari_label"])}" autocomplete="off">{status_chip}</div>{chips}'
-            '<p class="upd-hasil" aria-live="polite"></p>'
-            f'<p class="upd-kosong-cari" hidden>{escape(T["kosong_cari"])}</p>')
+        alat = ""
+        if n_upd > int(getattr(KID, "UPDATE_CARI_MULAI", 10)):
+            # banyak event: kolom cari + saringan status
+            status_chip = (
+                '<div class="chips chips-st" role="group" aria-label="' + escape(T["filter_status"]) + '">'
+                f'<button class="chip on" type="button" data-st="semua" aria-pressed="true">{escape(T["semua"])}</button>'
+                + "".join(f'<button class="chip" type="button" data-st="{k}" aria-pressed="false">{escape(T["st_" + k])}</button>'
+                          for k in ("jalan", "akan", "selesai"))
+                + "</div>")
+            alat += (f'<div class="upd-tools"><input class="upd-cari" type="search" placeholder="{escape(T["cari"])}" '
+                     f'aria-label="{escape(T["cari_label"])}" autocomplete="off">{status_chip}</div>')
+        if n_upd > int(getattr(KID, "UPDATE_FILTER_MULAI", 6)):
+            alat += chips   # saringan jenis event
+        if alat or n_upd > batch:
+            alat += '<p class="upd-hasil" aria-live="polite"></p>'
+        alat += f'<p class="upd-kosong-cari" hidden>{escape(T["kosong_cari"])}</p>'
         chips = ""
     else:
         batch = int(getattr(KID, "UPDATE_PER_HALAMAN", 6))
