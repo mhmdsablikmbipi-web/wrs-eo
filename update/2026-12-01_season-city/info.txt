@@ -1,7 +1,0 @@
-# Dibuat/diubah lewat Panel Admin website. Boleh juga diedit manual di GitHub.
-judul: Pameran Season City
-kategori: otomotif
-mal: Season City
-kota: Jakarta Barat
-periode: 1 Desember 2026 sd 7 Desember 2026
-
