@@ -1,8 +1,0 @@
-# Dibuat/diubah lewat Panel Admin website. Boleh juga diedit manual di GitHub.
-judul: bazaar natal bintaro plaza
-kategori: bazaar
-klien: oxone
-mal: Bintaro Plaza
-kota: Tangerang
-periode: 1 Desember 2026 sd 3 Desember 2026
-
