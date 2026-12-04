@@ -1289,7 +1289,7 @@
       h("p", { class: "kecil tengah-teks" }, "Lihat hasilnya: ",
         h("a", { href: "index.html", target: "_blank", rel: "noopener", text: "Beranda" }), " · ",
         h("a", { href: "lokasi.html", target: "_blank", rel: "noopener", text: "Lokasi Mal" }), " · ",
-        h("a", { href: "event.html", target: "_blank", rel: "noopener", text: "Artikel Event" })));
+        h("a", { href: "event.html", target: "_blank", rel: "noopener", text: "Event Terbaru" })));
   }
 
   /* ================================================================ EVENT / PORTOFOLIO (daftar) */
@@ -1365,7 +1365,7 @@
   /* ================================================================ GALERI PORTOFOLIO */
   function fotoOtomatis() {
     var r = [];
-    CFG.porto_konten.forEach(function (p) { r.push({ src: p.src, kat: p.kat, judul: p.judul, asal: "Artikel event" }); });
+    CFG.porto_konten.forEach(function (p) { r.push({ src: p.src, kat: p.kat, judul: p.judul, asal: "Halaman Event Terbaru" }); });
     ["event", "proyek"].forEach(function (j) {
       S.data[j].forEach(function (it) {
         if (it.tersembunyi) return;
@@ -1421,7 +1421,7 @@
           sem ? h("span", { class: "fa-label", text: "Disembunyikan" }) : null));
       });
       if (!gridO.firstChild) gridO.appendChild(h("p", { class: "kosong", text: "Tidak ada foto pada saringan ini." }));
-      hitO.textContent = "Galeri menampilkan maksimal " + CFG.galeri_maks + " foto. Foto otomatis berasal dari Artikel event, Update event, dan Portofolio terbaru. Untuk menghapus permanen, ubah event/proyek terkait.";
+      hitO.textContent = "Galeri menampilkan maksimal " + CFG.galeri_maks + " foto. Foto otomatis berasal dari halaman Event Terbaru, Update event, dan Portofolio terbaru. Untuk menghapus permanen, ubah event/proyek terkait.";
     }
     var node = h("div", { class: "gal" },
       kepalaBagian("Galeri portofolio", "Atur foto di halaman Portofolio (cuplikannya juga tampil di beranda): tambah foto sendiri, ubah keterangan, urutkan, hapus, atau sembunyikan foto otomatis."),
