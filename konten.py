@@ -20,7 +20,7 @@ PERUSAHAAN = {"nama": "PT. Wahana Rezeki Sempurna", "logo": "logo.png"}
 # Menu navbar: (teks menu, kode halaman)
 MENU = [
     ("Beranda", "home"),
-    ("Artikel Event", "event"),
+    ("Event Terbaru", "event"),
     ("Lokasi Mal", "lokasi"),
     ("Kontak", "kontak"),
 ]
@@ -99,7 +99,7 @@ GALERI_HOME = [
 ]
 
 # ---------------------------- HALAMAN ARTIKEL EVENT --------------------------
-EVENT_JUDUL = "Artikel event WRS"
+EVENT_JUDUL = "Event terbaru WRS"
 EVENT_DESKRIPSI = "Jenis event yang rutin kami selenggarakan di mal mitra, lengkap dengan dokumentasinya."
 # "foto": 3 file. Foto pertama tampil besar, dua lainnya di sampingnya.
 EVENT_TIPE = [

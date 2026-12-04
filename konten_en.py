@@ -14,7 +14,7 @@ import konten as _id
 
 MENU = [
     ("Home", "home"),
-    ("Event Articles", "event"),
+    ("Latest Events", "event"),
     ("Mall Locations", "lokasi"),
     ("Contact", "kontak"),
 ]
@@ -91,7 +91,7 @@ _KET_GALERI = [
 ]
 GALERI_HOME = [(f, ket) for (f, _), ket in zip(_id.GALERI_HOME, _KET_GALERI)]
 
-EVENT_JUDUL = "WRS event articles"
+EVENT_JUDUL = "Latest WRS events"
 EVENT_DESKRIPSI = "The kinds of events we regularly hold in partner malls, with photo documentation."
 # Texts in the same order as EVENT_TIPE in konten.py (photo files come from there).
 _EVENT_EN = [

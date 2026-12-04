@@ -176,6 +176,12 @@ UI = {
         "foot_nav": "Menu",
         "foot_kontak": "Kontak",
         "foot_ikuti": "Ikuti kami",
+        "lompat": "Lewati ke konten utama",
+        "live_terbaru": "Update terbaru",
+        "foot_cta": "Konsultasi via WhatsApp",
+        "e404_judul": "Halaman tidak ditemukan",
+        "e404_isi": "Alamat yang Anda buka tidak ada atau sudah dipindahkan. Silakan kembali ke beranda atau langsung hubungi tim WRS.",
+        "e404_beranda": "Kembali ke beranda",
         "wa_awal": "Halo WRS, saya ",
         "wa_dari": " dari ",
         "wa_butuh": "Kebutuhan: ",
@@ -310,6 +316,12 @@ UI = {
         "foot_nav": "Menu",
         "foot_kontak": "Contact",
         "foot_ikuti": "Follow us",
+        "lompat": "Skip to main content",
+        "live_terbaru": "Latest update",
+        "foot_cta": "Consult us on WhatsApp",
+        "e404_judul": "Page not found",
+        "e404_isi": "The address you opened does not exist or has been moved. Please go back to the home page or contact the WRS team directly.",
+        "e404_beranda": "Back to home",
         "wa_awal": "Hello WRS, I'm ",
         "wa_dari": " from ",
         "wa_butuh": "Need: ",
@@ -356,7 +368,7 @@ UI["id"].update({
     "tab_pendiri": "Pendiri",
     "tab_latar": "Latar belakang",
     "lay_jenis": "Jenis event unggulan",
-    "lay_event_semua": "Lihat semua artikel event",
+    "lay_event_semua": "Lihat semua event terbaru",
     "foto_semua_n": "Lihat semua foto ({n})",
     "porto_home_sub": "Pameran, bazaar, dan promosi terbaru yang kami kerjakan bersama mal mitra.",
     "lihat_porto": "Lihat portofolio lengkap",
@@ -379,7 +391,7 @@ UI["en"].update({
     "tab_pendiri": "Founder",
     "tab_latar": "Background",
     "lay_jenis": "Signature event types",
-    "lay_event_semua": "See all event articles",
+    "lay_event_semua": "See all latest events",
     "foto_semua_n": "See all photos ({n})",
     "porto_home_sub": "Our latest exhibitions, bazaars and promotions with partner malls.",
     "lihat_porto": "See the full portfolio",
@@ -389,7 +401,7 @@ UI["en"].update({
 })
 # Bagian UI yang dikirim ke JavaScript (lightbox, pencarian mal, form WhatsApp)
 KUNCI_JS = ["lb_tutup", "lb_sebelum", "lb_sesudah", "lb_label", "jumlah", "jumlah_saring",
-            "wa_awal", "wa_dari", "wa_butuh", "st_akan", "st_jalan", "st_selesai", "foto_lihat", "foto_tutup", "hasil",
+            "wa_awal", "wa_dari", "wa_butuh", "st_akan", "st_jalan", "st_selesai", "foto_lihat", "foto_tutup", "hasil", "live_terbaru",
             "disalin", "mengirim", "wa_manual", "n_mal", "peta_gagal"]
 
 # Ikon (gaya garis) untuk bagian "Kenapa memilih WRS"
@@ -670,6 +682,11 @@ def wa_url() -> str:
 IKON_IG = ('<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/>'
            '<circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.9"/>'
            '<circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/>')
+IKON_YT = ('<rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.9"/>'
+           '<path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/>')
+IKON_TT = ('<path d="M14.2 3.5v10.3a3.4 3.4 0 1 1-3.4-3.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>'
+           '<path d="M14.2 3.5c.3 2.5 1.9 4.2 4.6 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>')
+IKON_SOSMED = {"youtube": IKON_YT, "instagram": IKON_IG, "tiktok": IKON_TT}
 IKON_WA = (
     "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
 )
@@ -687,7 +704,7 @@ def href_menu(kode: str) -> str:
 
 
 def daftar_menu() -> list:
-    """Menu dari konten.py. Halaman Portofolio disisipkan otomatis setelah Artikel Event
+    """Menu dari konten.py. Halaman Portofolio disisipkan otomatis setelah Event Terbaru
     (kecuali menu "portofolio" sudah ditulis sendiri di MENU)."""
     menu = list(K.MENU)
     if all(k != "portofolio" for _, k in menu):
@@ -717,15 +734,17 @@ def tombol_bahasa(kode: str) -> str:
     )
 
 
-def kerangka(kode: str, deskripsi: str, isi: str, jsonld: str = "") -> str:
+def kerangka(kode: str, deskripsi: str, isi: str, jsonld: str = "", judul: str = "", tambahan_head: str = "") -> str:
     logo = aset(img_url(K.PERUSAHAAN["logo"], 512))
     label = {k: t for t, k in daftar_menu()}[kode]
-    judul_penuh = NAMA if kode == "home" else f"{label} | {NAMA}"
+    judul_penuh = judul or (NAMA if kode == "home" else f"{label} | {NAMA}")
     on = ' class="on"'
     tautan = "".join(f'<a href="{href_menu(k)}"{on if k == kode else ""}>{escape(t)}</a>' for t, k in daftar_menu())
     og = (
         f'<meta property="og:type" content="website"><meta property="og:title" content="{escape(judul_penuh)}">'
         f'<meta property="og:description" content="{escape(deskripsi)}">'
+        f'<meta property="og:site_name" content="{escape(NAMA)}">'
+        f'<meta property="og:locale" content="{"en_US" if LANG == "en" else "id_ID"}">'
     )
     kanon = ""
     if SITE:
@@ -737,7 +756,12 @@ def kerangka(kode: str, deskripsi: str, isi: str, jsonld: str = "") -> str:
                 f'<link rel="alternate" hreflang="en" href="{alamat_halaman(kode, "en")}">'
                 f'<link rel="alternate" hreflang="x-default" href="{alamat_halaman(kode, "id")}">'
             )
-        og += f'<meta property="og:url" content="{alamat}"><meta property="og:image" content="{SITE}{img_url(K.PERUSAHAAN["logo"], 512)}">'
+        kartu_share = f"{SITE}images/share.jpg" if (IMG / "share.jpg").exists() else f"{SITE}{img_url(K.PERUSAHAAN['logo'], 512)}"
+        og += (f'<meta property="og:url" content="{alamat}"><meta property="og:image" content="{kartu_share}">'
+               f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+               f'<meta property="og:image:alt" content="{escape(NAMA)}">'
+               f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{escape(judul_penuh)}">'
+               f'<meta name="twitter:description" content="{escape(deskripsi)}"><meta name="twitter:image" content="{kartu_share}">')
     ld = f'<script type="application/ld+json">{jsonld}</script>' if jsonld else ""
     pakai_peta = kode == "lokasi" and PT is not None
     leaflet_css = f'<link rel="stylesheet" href="{PREFIX}assets/vendor/leaflet/leaflet.css">\n' if pakai_peta else ""
@@ -750,7 +774,8 @@ def kerangka(kode: str, deskripsi: str, isi: str, jsonld: str = "") -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(judul_penuh)}</title>
 <meta name="description" content="{escape(deskripsi)}">
-{kanon}{og}
+<meta name="theme-color" content="#1B1108">
+{kanon}{og}{tambahan_head}
 <script>document.documentElement.classList.add("js")</script>
 <link rel="icon" type="image/png" href="{PREFIX}images/favicon.png">
 <link rel="apple-touch-icon" href="{PREFIX}images/favicon.png">
@@ -761,9 +786,10 @@ def kerangka(kode: str, deskripsi: str, isi: str, jsonld: str = "") -> str:
 {leaflet_css}{ld}
 </head>
 <body data-t="{data_js}">
+<a class="lompat" href="#isi">{escape(T['lompat'])}</a>
 <div class="progres" aria-hidden="true"></div>
 <div class="nav"><a class="brand" href="index.html"><img src="{logo}" alt="Logo {escape(NAMA)}"><span>{escape(NAMA)}</span></a><nav class="links" id="menu-utama">{tautan}</nav>{tombol_bahasa(kode)}<button class="burger" type="button" aria-label="{escape(T['buka_menu'])}" aria-expanded="false" aria-controls="menu-utama"><span></span><span></span><span></span></button></div>
-<main class="p-{kode}">
+<main id="isi" class="p-{kode}">
 {isi}
 </main>
 {footer_html()}
@@ -782,10 +808,12 @@ def footer_html() -> str:
     telepon = "<br>".join(tautan_telepon(x) for x in K.KONTAK["telepon"])
     email = escape(K.KONTAK["email"])
     sosmed = "".join(
-        f'<a href="{escape(u)}" target="_blank" rel="noopener">{escape(n)}</a>' for n, _, u in K.SOSMED)
+        f'<a class="foot-sos" href="{escape(u)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">'
+        f'{IKON_SOSMED.get(n.lower(), IKON_IG)}</svg><span>{escape(n)}</span></a>' for n, _, u in K.SOSMED)
     return f"""<footer class="foot-besar"><div class="inner foot-grid">
 <div class="foot-merek"><a class="foot-logo" href="index.html"><img src="{logo}" alt="Logo {escape(NAMA)}"><span>{escape(NAMA)}</span></a>
-<p>{escape(K.HERO['deskripsi'])}</p></div>
+<p>{escape(K.HERO['deskripsi'])}</p>
+<a class="btn gold foot-wa" href="{escape(wa_url())}" target="_blank" rel="noopener">{escape(T['foot_cta'])}</a></div>
 <div class="foot-kol"><h4>{escape(T['foot_nav'])}</h4>{menu}</div>
 <div class="foot-kol"><h4>{escape(T['foot_kontak'])}</h4><p>{alamat}</p><p>{telepon}</p><p><a href="mailto:{email}">{email}</a></p></div>
 <div class="foot-kol"><h4>{escape(T['foot_ikuti'])}</h4>{sosmed}</div>
@@ -1455,6 +1483,24 @@ def bagian_spesialisasi() -> str:
 """
 
 
+def pil_update_terbaru() -> str:
+    """Pil kecil di hero: event terbaru + statusnya (status dihitung ulang di browser oleh app.js)."""
+    if not UPDATE:
+        return ""
+    u = UPDATE[0]
+    st = status_update(u, date.today())
+    label = T["live_terbaru"] if st == "selesai" else T["st_" + st]
+    lokasi = u["mal"] or u["kota"]
+    return (
+        f'<a class="hero-live st-{st}" href="event.html#update-{u["id"]}" data-mulai="{u["mulai"].isoformat()}" '
+        f'data-selesai="{u["selesai"].isoformat()}"><i class="live-titik" aria-hidden="true"></i>'
+        f'<b class="live-st">{escape(label)}</b><span class="live-judul">{escape(u["judul"][LANG])}'
+        f'{" · " + escape(lokasi) if lokasi else ""}</span>'
+        f'<span class="live-tgl">{escape(format_periode(u["mulai"], u["selesai"], LANG))}</span>'
+        f'<span class="live-panah" aria-hidden="true">→</span></a>'
+    )
+
+
 def bagian_update_beranda() -> str:
     if not UPDATE:
         return ""
@@ -1850,6 +1896,7 @@ def halaman_home() -> str:
 <h1>{escape(K.HERO['judul'])}</h1>
 <p>{escape(K.HERO['deskripsi'])}</p>
 {tombol(*K.HERO['tombol_utama'], 'gold')}{tombol(*K.HERO['tombol_kedua'], 'line')}
+{pil_update_terbaru()}
 </div>{koin_html(logo)}
 <a class="scroll-cue" href="#stat"><span>{escape(T['scroll'])}</span><i></i></a></div>
 
@@ -2029,7 +2076,7 @@ def halaman_lokasi() -> tuple:
 {daftar}
 <div class="kosong" id="kosong" hidden>{escape(T['kosong'])}</div>
 </div></section>
-"""
+""" + bagian_cta()
     return isi, total
 
 
@@ -2218,14 +2265,61 @@ def tulis_bahasa(bahasa: str, folder: Path) -> int:
     lokasi, total = halaman_lokasi()
     halaman = {
         "home": (K.HERO["deskripsi"], halaman_home(), json_ld()),
-        "event": (K.EVENT_DESKRIPSI, halaman_event(), ""),
-        "portofolio": (T["porto_sub"], halaman_portofolio(), ""),
-        "lokasi": (T["lokasi_meta"].format(total=total), lokasi, ""),
-        "kontak": (K.KONTAK["deskripsi"], halaman_kontak(), ""),
+        "event": (K.EVENT_DESKRIPSI, halaman_event(), json_ld()),
+        "portofolio": (T["porto_sub"], halaman_portofolio(), json_ld()),
+        "lokasi": (T["lokasi_meta"].format(total=total), lokasi, json_ld()),
+        "kontak": (K.KONTAK["deskripsi"], halaman_kontak(), json_ld()),
     }
     for kode, (deskripsi, isi, ld) in halaman.items():
         (folder / FILE[kode]).write_text(kerangka(kode, deskripsi, isi, ld), encoding="utf-8")
     return len(halaman)
+
+
+def buat_kartu_share() -> None:
+    """Gambar 1200x630 untuk pratinjau saat link dibagikan (WhatsApp, LinkedIn, Facebook...). Foto hero + logo + nama."""
+    try:
+        from PIL import ImageDraw, ImageFont
+        pakai("id")
+        nama_foto = (getattr(K, "HERO_FOTO", None) or [f for f, _ in galeri_kegiatan()[:1]] or [""])[0]
+        sumber = cari_file(nama_foto) if nama_foto else None
+        lebar, tinggi = 1200, 630
+        if sumber:
+            dasar = ImageOps.fit(ImageOps.exif_transpose(Image.open(sumber)).convert("RGB"), (lebar, tinggi), Image.LANCZOS)
+        else:
+            dasar = Image.new("RGB", (lebar, tinggi), (27, 17, 8))
+        # gelapkan dari kiri ke kanan supaya tulisan terbaca, foto tetap terlihat di kanan
+        mask = Image.new("L", (lebar, 1))
+        mask.putdata([int(240 - 150 * (x / lebar)) for x in range(lebar)])
+        dasar = Image.composite(Image.new("RGB", (lebar, tinggi), (27, 17, 8)), dasar, mask.resize((lebar, tinggi)))
+        gambar = ImageDraw.Draw(dasar)
+        gambar.rectangle((0, tinggi - 14, lebar, tinggi), fill=(217, 152, 43))
+        logo = cari_file(KID.PERUSAHAAN["logo"])
+        if logo:
+            lg = Image.open(logo).convert("RGBA")
+            lg.thumbnail((230, 230))
+            dasar.paste(lg, (72, 92), lg)
+        try:
+            def huruf(n):
+                return ImageFont.load_default(size=n)
+            gambar.text((72, 350), "PT. Wahana Rezeki", font=huruf(66), fill=(255, 247, 227))
+            gambar.text((72, 424), "Sempurna", font=huruf(66), fill=(246, 217, 138))
+            gambar.text((72, 520), T["eyebrow"], font=huruf(30), fill=(235, 217, 180))
+        except TypeError:
+            pass   # Pillow lama tanpa ukuran huruf: kartu tanpa teks (nama sudah tampil di judul pratinjau)
+        dasar.save(IMG / "share.jpg", "JPEG", quality=86, optimize=True, progressive=True)
+    except Exception as e:   # kartu share hanya pemanis; jangan sampai menggagalkan build
+        PERINGATAN.append(f"Gambar pratinjau share tidak dibuat ({type(e).__name__}: {e}).")
+
+
+def halaman_404() -> str:
+    """Halaman 404 bermerek. GitHub Pages dan Hostinger menampilkannya untuk alamat yang salah."""
+    pakai("id")
+    isi = (f'<div class="phead" data-partikel><div class="inner"><h1>{escape(T["e404_judul"])}</h1><p>{escape(T["e404_isi"])}</p>'
+           f'<div class="phead-chips"><span class="phead-chip">404</span></div>'
+           f'<div class="e404-aksi">{tombol(T["e404_beranda"], "index.html", "gold")}{tombol(T["chat_wa"], wa_url(), "line")}</div>'
+           f'</div></div>')
+    return kerangka("home", T["e404_isi"], isi, "", f"{T['e404_judul']} | {NAMA}",
+                    f'<base href="{SITE}"><meta name="robots" content="noindex">')
 
 
 def build() -> None:
@@ -2241,6 +2335,8 @@ def build() -> None:
     muat_data()
     UPDATE[:] = muat_update()
     PROYEK[:] = muat_proyek()
+    if SITE:
+        buat_kartu_share()
     halaman = tulis_bahasa("id", OUT)
     bahasa = ["id"]
     if KEN:
@@ -2251,6 +2347,7 @@ def build() -> None:
         (OUT / "admin.html").write_text(halaman_admin(), encoding="utf-8")
 
     if SITE:
+        (OUT / "404.html").write_text(halaman_404(), encoding="utf-8")
         urls = "".join(
             f"<url><loc>{alamat_halaman(k, b)}</loc></url>" for b in bahasa for k in FILE
         )

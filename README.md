@@ -64,7 +64,7 @@ Video ada di bagian paling bawah Home, diatur di `video.py`.
 Kalau pemutar otomatis kosong, kemungkinan kanal membatasi penyematan; pengunjung tetap bisa membuka kanal lewat tautan di bawah pemutar.
 
 ## Halaman Portofolio dan layanan EO & Promotion
-Halaman **Portofolio** muncul otomatis di menu (setelah Artikel Event), dalam dua bahasa. Isinya: angka rekam jejak, enam layanan Event Organizer dan Promotion, galeri foto berfilter jenis event (klik untuk memperbesar), event terbaru, industri yang dilayani, jejak lokasi per wilayah, perjalanan WRS, dan video terbaru. Beranda juga punya bagian "Layanan Event Organizer & Promotion" dan label "Event Organizer & Promotion" di atas judul hero.
+Halaman **Portofolio** muncul otomatis di menu (setelah Event Terbaru), dalam dua bahasa. Isinya: angka rekam jejak, enam layanan Event Organizer dan Promotion, galeri foto berfilter jenis event (klik untuk memperbesar), event terbaru, industri yang dilayani, jejak lokasi per wilayah, perjalanan WRS, dan video terbaru. Beranda juga punya bagian "Layanan Event Organizer & Promotion" dan label "Event Organizer & Promotion" di atas judul hero.
 
 - **Galeri** terisi otomatis dari foto jenis event (`EVENT_TIPE`) dan foto dokumentasi di folder `update/`. Tidak ada yang perlu diisi manual.
 - **Layanan, industri, perjalanan** punya teks bawaan di `build.py`. Untuk menggantinya, tambahkan di `konten.py` salah satu dari `LAYANAN`, `INDUSTRI`, `PERJALANAN`. Contoh:
@@ -78,8 +78,8 @@ INDUSTRI = {"id": ["Otomotif", "Properti"], "en": ["Automotive", "Property"]}
 ```
 Ikon yang tersedia: `pameran`, `promosi`, `space`, `bazaar`, `kamera`, `chat`, `award`, `pin`, `grafik`, `cek`, `naik`. Tulis `{n}` di teks untuk jumlah mal mitra otomatis.
 
-## Update event mingguan (halaman Artikel Event)
-Di bagian atas halaman Artikel Event ada daftar **Update event terbaru**: tiap event punya periode, mal, kota,
+## Update event mingguan (halaman Event Terbaru)
+Di bagian atas halaman Event Terbaru ada daftar **Update event terbaru**: tiap event punya periode, mal, kota,
 penjelasan, dan foto dokumentasi. Ada filter jenis event (otomotif, bazaar, dst.), status otomatis
 (Akan datang / Sedang berlangsung / Selesai, mengikuti tanggal hari ini di perangkat pengunjung), dan tombol
 "Tampilkan event sebelumnya" kalau event sudah banyak. Foto diklik untuk diperbesar dan digeser per event.
@@ -169,7 +169,7 @@ Yang bisa Anda atur:
 - Peta memakai gambar peta dari openstreetmap.org (dengan atribusi). Itu layak untuk lalu lintas website company profile,
   tetapi kalau pengunjung nanti sangat banyak, pertimbangkan penyedia peta berlangganan.
 
-**Artikel Event**
+**Event Terbaru**
 - Update event tampil sebagai **garis waktu** (titik hijau berdenyut = sedang berlangsung).
 - Bagian "Jenis event WRS" punya **navigasi samping** yang menandai bagian yang sedang dibaca (di HP berupa tab yang bisa digeser),
   dan nomor besar 01 sampai 04 di setiap artikel.
@@ -226,3 +226,17 @@ Semua halaman memakai satu set aturan yang tertulis di bagian paling atas dan pa
 
 Aturan penulisan: jangan memberi `style="padding..."` atau `style="margin..."` langsung di `build.py`.
 Atur jarak lewat CSS supaya halaman baru otomatis ikut irama yang sama.
+
+## Sentuhan akhir (tampil sebagai company profile profesional)
+
+- **Pratinjau saat link dibagikan:** `build.py` membuat gambar `images/share.jpg` (1200x630: foto event, logo, nama perusahaan) otomatis,
+  dipakai WhatsApp, LinkedIn, Facebook, dan Twitter/X. Semua halaman juga punya `theme-color` (warna bilah browser di HP).
+- **SEO teknis:** aktif karena `SITE_URL` di `konten.py` diisi. Ikut dibuat: `sitemap.xml`, `robots.txt`, alamat resmi (canonical),
+  versi bahasa (hreflang), dan data terstruktur Organization di semua halaman. **Kalau pindah ke domain sendiri (misalnya `https://wrs-eo.com/`),
+  cukup ganti `SITE_URL`.**
+- **404.html:** halaman "tidak ditemukan" bermerek dengan tombol ke beranda dan WhatsApp (dibuat bila `SITE_URL` diisi).
+- **Ajakan di akhir halaman Lokasi Mal:** bagian "Siap tampil di mal?" dengan tombol WhatsApp dan Konsultasi gratis, sama seperti Beranda dan Portofolio.
+- **Pil "Update terbaru" di beranda:** menampilkan event terbaru dan statusnya (Sedang berlangsung, Akan datang, atau Update terbaru), tautannya
+  langsung membuka event itu di halaman Event Terbaru. Isinya mengikuti folder `update/` atau panel admin, tanpa pengaturan tambahan.
+- **Footer:** ikon YouTube, Instagram, TikTok, dan tombol "Konsultasi via WhatsApp".
+- **Aksesibilitas:** tautan "Lewati ke konten utama" untuk pengguna keyboard dan pembaca layar.
